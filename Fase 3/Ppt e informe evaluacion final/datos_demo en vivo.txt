@@ -6,7 +6,7 @@
 1. PORTAL PÚBLICO (index.html) - CONSULTA IA Y AGENDAMIENTO
 --------------------------------------------------------------------
 [Consulta para el chat PC Doctor IA]:
-Hola, mi PC enciende los ventiladores pero no da imagen en pantalla después de cambiar la memoria RAM, ¿qué puede ser y cuánto sale aprox?
+Hola, mi PC enciende los ventiladores pero no da imagen en pantalla después de cambiar la memoria RAM, ¿qué puede ser y cuánto sale aprox?  quiero agendar una visita
 
 [Datos Cliente - Cristina Pérez]:
 RUT Cliente:
