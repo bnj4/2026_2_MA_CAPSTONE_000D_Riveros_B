@@ -1,0 +1,86 @@
+====================================================================
+GUÍA RÁPIDA DE COPIAR Y PEGAR - DEMO EN VIVO PC DOCTOR
+====================================================================
+
+--------------------------------------------------------------------
+1. PORTAL PÚBLICO (index.html) - CONSULTA IA Y AGENDAMIENTO
+--------------------------------------------------------------------
+[Consulta para el chat PC Doctor IA]:
+Hola, mi PC enciende los ventiladores pero no da imagen en pantalla después de cambiar la memoria RAM, ¿qué puede ser y cuánto sale aprox?
+
+[Datos Cliente - Cristina Pérez]:
+RUT Cliente:
+21.865.179-8
+
+Nombre Completo:
+Cristina Pérez
+
+Correo Electrónico:
+cristina.perez@gmail.com
+
+Teléfono:
++56984521930
+
+
+--------------------------------------------------------------------
+2. CONSOLA ADMINISTRADOR (admin.html) - CREAR TÉCNICO
+--------------------------------------------------------------------
+[Login Admin]:
+RUT Admin:
+11.111.111-1
+
+Contraseña Admin:
+admin123
+
+[Crear Nuevo Técnico (Presionar TAB después de pegar el RUT)]:
+RUT Técnico:
+19.876.543-0
+
+RUT Técnico Respaldo (por si el anterior ya existe):
+20.456.789-1
+
+Nombre Técnico:
+Carlos Soto
+
+Correo Técnico:
+carlos@pcdoctor.cl
+
+Contraseña Técnico:
+tec1234
+
+
+--------------------------------------------------------------------
+3. ESTACIÓN TÉCNICA (tecnico.html) - ATENDER ORDEN
+--------------------------------------------------------------------
+[Login Técnico]:
+RUT Técnico:
+19.876.543-0
+
+Contraseña Técnico:
+tec1234
+
+[Informe Técnico de Cierre]:
+Se limpiaron los contactos de la ranura DIMM, se reasentó correctamente el módulo RAM y se restableció la configuración CMOS/BIOS. Equipo dando imagen y estable.
+
+
+====================================================================
+RESPUESTAS CORTAS SI LA COMISIÓN HACE PREGUNTAS TÉCNICAS
+====================================================================
+
+1. "¿Qué pasa si la IA se equivoca en el diagnóstico o en el precio?"
+-> Respuesta: "Tanto en la interfaz como en el flujo dejamos explícito que el prediagnóstico y el presupuesto de la IA son estrictamente orientativos. Además, le inyectamos un prompt de sistema conectado a nuestras tarifas reales en MySQL para que no invente precios fuera de rango, y el valor final siempre lo valida el técnico al revisar el equipo."
+
+2. "¿Cómo aseguraste que un técnico o un usuario normal no entre a funciones de administrador?"
+-> Respuesta: "No nos quedamos solo con ocultar botones en el HTML. En el backend de Spring Boot cada petición protegida exige un token de sesión en el header X-Auth-Token; si un usuario sin rol ADMINISTRADOR intenta consultar o borrar registros desde Postman o la consola del navegador, el controlador responde directamente con HTTP 403 Forbidden."
+
+3. "¿Por qué elegiste esa arquitectura / stack tecnológico?"
+-> Respuesta: "Elegí Java con Spring Boot y MySQL porque garantizan integridad transaccional y tipado fuerte para manejar datos sensibles como RUT, estados de órdenes e ingresos. Al exponerlo como API REST desacoplada y desplegarlo con contenedores en Railway, el sistema escala fácil y mantiene los datos persistentes aunque se suban nuevas versiones desde GitHub."
+
+4. "¿Cómo evitas que se ingresen RUT falsos o clientes duplicados?"
+-> Respuesta: "Implementé el algoritmo matemático Módulo 11 tanto en JavaScript en el navegador (para dar feedback inmediato al tabular) como en el backend en Java antes de guardar. Además, si el cliente vuelve a agendar con el mismo RUT, el sistema actualiza sus datos de contacto en vez de duplicarlo en la base de datos."
+
+5. "¿De dónde salen los números del VAN, TIR y Punto de Equilibrio?"
+-> Respuesta: "Están proyectados a 5 años bajo un modelo SaaS B2B cobrando una suscripción mensual accesible a talleres técnicos. Con una inversión inicial baja en desarrollo e infraestructura cloud, el punto de equilibrio se alcanza con apenas 10 talleres activos al mes, lo que explica la rentabilidad positiva del proyecto."
+```
+
+Un último consejo para mañana: abre este `.txt` en el Bloc de notas (o déjalo en una ventana chica al lado del navegador) antes de entrar a la sala. Si te preguntan por alguna clase, responde siempre a nivel de **responsabilidad** ("esa clase es el controlador REST que recibe la petición, valida el token y guarda en MySQL"), nunca te enredes explicando sintaxis. ¡Éxito mañana!
